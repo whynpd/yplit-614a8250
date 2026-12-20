@@ -22,6 +22,7 @@ export type Database = {
           id: string
           is_admin: boolean
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -48,6 +49,7 @@ export type Database = {
           scored_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expense_id: string
@@ -91,6 +93,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -130,6 +133,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -162,6 +166,7 @@ export type Database = {
           share: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           expense_id: string
@@ -203,6 +208,7 @@ export type Database = {
           trip_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: Database["public"]["Enums"]["expense_category"]
@@ -263,6 +269,7 @@ export type Database = {
           user_id: string
           won: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -311,6 +318,7 @@ export type Database = {
           subject_id: string
           trip_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_date: string
@@ -353,6 +361,7 @@ export type Database = {
           trip_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -407,6 +416,7 @@ export type Database = {
           proof_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -453,6 +463,7 @@ export type Database = {
           title: string
           trip_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           assigned_to?: string | null
@@ -515,6 +526,7 @@ export type Database = {
           updated_at: string
           upi_handle: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -550,6 +562,7 @@ export type Database = {
           to_user: string | null
           trip_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -600,6 +613,7 @@ export type Database = {
           to_user: string
           trip_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -655,6 +669,7 @@ export type Database = {
           trip_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day: string
@@ -700,6 +715,7 @@ export type Database = {
           trip_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -740,6 +756,7 @@ export type Database = {
           trip_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           joined_at?: string
@@ -794,6 +811,7 @@ export type Database = {
           time_zone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_currency?: string
           bill_reveal_time?: string
@@ -847,6 +865,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
