@@ -9,51 +9,51 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
-import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated/_app/admin'
+import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppTripsIndexRouteImport } from './routes/_authenticated/_app/trips/index'
-import { Route as ApiPublicHooksGamesTickRouteImport } from './routes/api/public/hooks/games-tick'
-import { Route as AuthenticatedAppTripsNewRouteImport } from './routes/_authenticated/_app/trips/new'
-import { Route as AuthenticatedAppTripsJoinRouteImport } from './routes/_authenticated/_app/trips/join'
 import { Route as AuthenticatedAppTripsTripIdRouteImport } from './routes/_authenticated/_app/trips/$tripId'
+import { Route as AuthenticatedAppTripsJoinRouteImport } from './routes/_authenticated/_app/trips/join'
+import { Route as AuthenticatedAppTripsNewRouteImport } from './routes/_authenticated/_app/trips/new'
+import { Route as ApiPublicHooksGamesTickRouteImport } from './routes/api/public/hooks/games-tick'
 import { Route as AuthenticatedAppTripsTripIdIndexRouteImport } from './routes/_authenticated/_app/trips/$tripId.index'
-import { Route as AuthenticatedAppTripsTripIdWrappedRouteImport } from './routes/_authenticated/_app/trips/$tripId.wrapped'
-import { Route as AuthenticatedAppTripsTripIdMemoriesRouteImport } from './routes/_authenticated/_app/trips/$tripId.memories'
-import { Route as AuthenticatedAppTripsTripIdItineraryRouteImport } from './routes/_authenticated/_app/trips/$tripId.itinerary'
-import { Route as AuthenticatedAppTripsTripIdGamesRouteImport } from './routes/_authenticated/_app/trips/$tripId.games'
-import { Route as AuthenticatedAppTripsTripIdExpensesRouteImport } from './routes/_authenticated/_app/trips/$tripId.expenses'
 import { Route as AuthenticatedAppTripsTripIdBalancesRouteImport } from './routes/_authenticated/_app/trips/$tripId.balances'
+import { Route as AuthenticatedAppTripsTripIdExpensesRouteImport } from './routes/_authenticated/_app/trips/$tripId.expenses'
+import { Route as AuthenticatedAppTripsTripIdGamesRouteImport } from './routes/_authenticated/_app/trips/$tripId.games'
+import { Route as AuthenticatedAppTripsTripIdItineraryRouteImport } from './routes/_authenticated/_app/trips/$tripId.itinerary'
+import { Route as AuthenticatedAppTripsTripIdMemoriesRouteImport } from './routes/_authenticated/_app/trips/$tripId.memories'
+import { Route as AuthenticatedAppTripsTripIdWrappedRouteImport } from './routes/_authenticated/_app/trips/$tripId.wrapped'
 
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
   id: '/_app',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthenticatedAppRoute,
-} as any)
 const AuthenticatedAppAdminRoute = AuthenticatedAppAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppTripsIndexRoute =
@@ -62,15 +62,10 @@ const AuthenticatedAppTripsIndexRoute =
     path: '/trips/',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
-const ApiPublicHooksGamesTickRoute = ApiPublicHooksGamesTickRouteImport.update({
-  id: '/api/public/hooks/games-tick',
-  path: '/api/public/hooks/games-tick',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedAppTripsNewRoute =
-  AuthenticatedAppTripsNewRouteImport.update({
-    id: '/trips/new',
-    path: '/trips/new',
+const AuthenticatedAppTripsTripIdRoute =
+  AuthenticatedAppTripsTripIdRouteImport.update({
+    id: '/trips/$tripId',
+    path: '/trips/$tripId',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
 const AuthenticatedAppTripsJoinRoute =
@@ -79,40 +74,27 @@ const AuthenticatedAppTripsJoinRoute =
     path: '/trips/join',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
-const AuthenticatedAppTripsTripIdRoute =
-  AuthenticatedAppTripsTripIdRouteImport.update({
-    id: '/trips/$tripId',
-    path: '/trips/$tripId',
+const AuthenticatedAppTripsNewRoute =
+  AuthenticatedAppTripsNewRouteImport.update({
+    id: '/trips/new',
+    path: '/trips/new',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const ApiPublicHooksGamesTickRoute = ApiPublicHooksGamesTickRouteImport.update({
+  id: '/api/public/hooks/games-tick',
+  path: '/api/public/hooks/games-tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAppTripsTripIdIndexRoute =
   AuthenticatedAppTripsTripIdIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
   } as any)
-const AuthenticatedAppTripsTripIdWrappedRoute =
-  AuthenticatedAppTripsTripIdWrappedRouteImport.update({
-    id: '/wrapped',
-    path: '/wrapped',
-    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
-  } as any)
-const AuthenticatedAppTripsTripIdMemoriesRoute =
-  AuthenticatedAppTripsTripIdMemoriesRouteImport.update({
-    id: '/memories',
-    path: '/memories',
-    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
-  } as any)
-const AuthenticatedAppTripsTripIdItineraryRoute =
-  AuthenticatedAppTripsTripIdItineraryRouteImport.update({
-    id: '/itinerary',
-    path: '/itinerary',
-    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
-  } as any)
-const AuthenticatedAppTripsTripIdGamesRoute =
-  AuthenticatedAppTripsTripIdGamesRouteImport.update({
-    id: '/games',
-    path: '/games',
+const AuthenticatedAppTripsTripIdBalancesRoute =
+  AuthenticatedAppTripsTripIdBalancesRouteImport.update({
+    id: '/balances',
+    path: '/balances',
     getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
   } as any)
 const AuthenticatedAppTripsTripIdExpensesRoute =
@@ -121,10 +103,28 @@ const AuthenticatedAppTripsTripIdExpensesRoute =
     path: '/expenses',
     getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
   } as any)
-const AuthenticatedAppTripsTripIdBalancesRoute =
-  AuthenticatedAppTripsTripIdBalancesRouteImport.update({
-    id: '/balances',
-    path: '/balances',
+const AuthenticatedAppTripsTripIdGamesRoute =
+  AuthenticatedAppTripsTripIdGamesRouteImport.update({
+    id: '/games',
+    path: '/games',
+    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
+  } as any)
+const AuthenticatedAppTripsTripIdItineraryRoute =
+  AuthenticatedAppTripsTripIdItineraryRouteImport.update({
+    id: '/itinerary',
+    path: '/itinerary',
+    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
+  } as any)
+const AuthenticatedAppTripsTripIdMemoriesRoute =
+  AuthenticatedAppTripsTripIdMemoriesRouteImport.update({
+    id: '/memories',
+    path: '/memories',
+    getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
+  } as any)
+const AuthenticatedAppTripsTripIdWrappedRoute =
+  AuthenticatedAppTripsTripIdWrappedRouteImport.update({
+    id: '/wrapped',
+    path: '/wrapped',
     getParentRoute: () => AuthenticatedAppTripsTripIdRoute,
   } as any)
 
@@ -251,11 +251,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -265,11 +265,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/_app': {
@@ -279,18 +279,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/_app/profile': {
-      id: '/_authenticated/_app/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
-      parentRoute: typeof AuthenticatedAppRoute
-    }
     '/_authenticated/_app/admin': {
       id: '/_authenticated/_app/admin'
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAppAdminRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/profile': {
+      id: '/_authenticated/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/trips/': {
@@ -300,18 +300,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTripsIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
-    '/api/public/hooks/games-tick': {
-      id: '/api/public/hooks/games-tick'
-      path: '/api/public/hooks/games-tick'
-      fullPath: '/api/public/hooks/games-tick'
-      preLoaderRoute: typeof ApiPublicHooksGamesTickRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/_app/trips/new': {
-      id: '/_authenticated/_app/trips/new'
-      path: '/trips/new'
-      fullPath: '/trips/new'
-      preLoaderRoute: typeof AuthenticatedAppTripsNewRouteImport
+    '/_authenticated/_app/trips/$tripId': {
+      id: '/_authenticated/_app/trips/$tripId'
+      path: '/trips/$tripId'
+      fullPath: '/trips/$tripId'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/trips/join': {
@@ -321,12 +314,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTripsJoinRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
-    '/_authenticated/_app/trips/$tripId': {
-      id: '/_authenticated/_app/trips/$tripId'
-      path: '/trips/$tripId'
-      fullPath: '/trips/$tripId'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdRouteImport
+    '/_authenticated/_app/trips/new': {
+      id: '/_authenticated/_app/trips/new'
+      path: '/trips/new'
+      fullPath: '/trips/new'
+      preLoaderRoute: typeof AuthenticatedAppTripsNewRouteImport
       parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/api/public/hooks/games-tick': {
+      id: '/api/public/hooks/games-tick'
+      path: '/api/public/hooks/games-tick'
+      fullPath: '/api/public/hooks/games-tick'
+      preLoaderRoute: typeof ApiPublicHooksGamesTickRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/_app/trips/$tripId/': {
       id: '/_authenticated/_app/trips/$tripId/'
@@ -335,32 +335,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTripsTripIdIndexRouteImport
       parentRoute: typeof AuthenticatedAppTripsTripIdRoute
     }
-    '/_authenticated/_app/trips/$tripId/wrapped': {
-      id: '/_authenticated/_app/trips/$tripId/wrapped'
-      path: '/wrapped'
-      fullPath: '/trips/$tripId/wrapped'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdWrappedRouteImport
-      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
-    }
-    '/_authenticated/_app/trips/$tripId/memories': {
-      id: '/_authenticated/_app/trips/$tripId/memories'
-      path: '/memories'
-      fullPath: '/trips/$tripId/memories'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdMemoriesRouteImport
-      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
-    }
-    '/_authenticated/_app/trips/$tripId/itinerary': {
-      id: '/_authenticated/_app/trips/$tripId/itinerary'
-      path: '/itinerary'
-      fullPath: '/trips/$tripId/itinerary'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdItineraryRouteImport
-      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
-    }
-    '/_authenticated/_app/trips/$tripId/games': {
-      id: '/_authenticated/_app/trips/$tripId/games'
-      path: '/games'
-      fullPath: '/trips/$tripId/games'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdGamesRouteImport
+    '/_authenticated/_app/trips/$tripId/balances': {
+      id: '/_authenticated/_app/trips/$tripId/balances'
+      path: '/balances'
+      fullPath: '/trips/$tripId/balances'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdBalancesRouteImport
       parentRoute: typeof AuthenticatedAppTripsTripIdRoute
     }
     '/_authenticated/_app/trips/$tripId/expenses': {
@@ -370,11 +349,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTripsTripIdExpensesRouteImport
       parentRoute: typeof AuthenticatedAppTripsTripIdRoute
     }
-    '/_authenticated/_app/trips/$tripId/balances': {
-      id: '/_authenticated/_app/trips/$tripId/balances'
-      path: '/balances'
-      fullPath: '/trips/$tripId/balances'
-      preLoaderRoute: typeof AuthenticatedAppTripsTripIdBalancesRouteImport
+    '/_authenticated/_app/trips/$tripId/games': {
+      id: '/_authenticated/_app/trips/$tripId/games'
+      path: '/games'
+      fullPath: '/trips/$tripId/games'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdGamesRouteImport
+      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
+    }
+    '/_authenticated/_app/trips/$tripId/itinerary': {
+      id: '/_authenticated/_app/trips/$tripId/itinerary'
+      path: '/itinerary'
+      fullPath: '/trips/$tripId/itinerary'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdItineraryRouteImport
+      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
+    }
+    '/_authenticated/_app/trips/$tripId/memories': {
+      id: '/_authenticated/_app/trips/$tripId/memories'
+      path: '/memories'
+      fullPath: '/trips/$tripId/memories'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdMemoriesRouteImport
+      parentRoute: typeof AuthenticatedAppTripsTripIdRoute
+    }
+    '/_authenticated/_app/trips/$tripId/wrapped': {
+      id: '/_authenticated/_app/trips/$tripId/wrapped'
+      path: '/wrapped'
+      fullPath: '/trips/$tripId/wrapped'
+      preLoaderRoute: typeof AuthenticatedAppTripsTripIdWrappedRouteImport
       parentRoute: typeof AuthenticatedAppTripsTripIdRoute
     }
   }
