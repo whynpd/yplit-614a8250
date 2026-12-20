@@ -885,6 +885,29 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_change_trip_member: {
+        Args: { _action: string; _trip_id: string; _user_id: string }
+        Returns: undefined
+      }
+      admin_list_trips: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_by: string
+          id: string
+          name: string
+        }[]
+      }
+      admin_trip_people: {
+        Args: { _trip_id: string }
+        Returns: {
+          display_name: string
+          email: string
+          member_id: string
+          member_role: string
+          user_id: string
+          whitelisted: boolean
+        }[]
+      }
       find_trip_by_code: {
         Args: { _code: string }
         Returns: {

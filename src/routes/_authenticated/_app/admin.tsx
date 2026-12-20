@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { AdminTripMembers } from "@/components/AdminTripMembers";
 
 export const Route = createFileRoute("/_authenticated/_app/admin")({
   beforeLoad: async () => {
@@ -16,7 +17,14 @@ export const Route = createFileRoute("/_authenticated/_app/admin")({
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id);
     if (!(roles ?? []).some((r) => r.role === "admin")) throw redirect({ to: "/trips" });
   },
-  head: () => ({ meta: [{ title: "Admin — Yplit" }] }),
+  head: () => ({ meta: [
+    { title: "Admin — Yplit" },
+    { name: "description", content: "Manage Yplit's allow list and trip members." },
+    { property: "og:title", content: "Admin — Yplit" },
+    { property: "og:description", content: "Manage Yplit's allow list and trip members." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminPage,
 });
 
@@ -40,12 +48,14 @@ function AdminPage() {
     toast.success("Email whitelisted");
     setEmail(""); setIsAdmin(false);
     qc.invalidateQueries({ queryKey: ["allowed-emails"] });
+    qc.invalidateQueries({ queryKey: ["admin-trip-people"] });
   }
 
   async function remove(id: string) {
     const { error } = await supabase.from("allowed_emails").delete().eq("id", id);
     if (error) return toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["allowed-emails"] });
+    qc.invalidateQueries({ queryKey: ["admin-trip-people"] });
   }
 
   return (
@@ -81,6 +91,7 @@ function AdminPage() {
           </div>
         ))}
       </div>
+      <AdminTripMembers />
     </div>
   );
 }
