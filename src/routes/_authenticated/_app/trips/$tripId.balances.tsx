@@ -1,19 +1,28 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { computeBalances, formatMoney, initials, simplifyDebts } from "@/lib/yplit";
+import { computeBalances, formatMoney, initials, simplifyDebts, type Settlement } from "@/lib/yplit";
 import { useAuth } from "@/hooks/useAuth";
-import { ArrowRight, HandCoins } from "lucide-react";
+import { ArrowRight, HandCoins, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/_app/trips/$tripId/balances")({
+  head: () => ({ meta: [
+    { title: "Balances & settlements · Yplit" },
+    { name: "description", content: "Review trip balances, record payments, and undo settlements with a transparent history." },
+    { property: "og:title", content: "Balances & settlements · Yplit" },
+    { property: "og:description", content: "Manage your trip's shared payments and settlement history." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: BalancesPage,
 });
 
@@ -21,6 +30,34 @@ function BalancesPage() {
   const { tripId } = useParams({ from: "/_authenticated/_app/trips/$tripId/balances" });
   const qc = useQueryClient();
   const { user } = useAuth();
+  const [undoing, setUndoing] = useState<Settlement | null>(null);
+
+  async function refreshSettlements() {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["balances", tripId] }),
+      qc.invalidateQueries({ queryKey: ["settlement-audit", tripId] }),
+      qc.invalidateQueries({ queryKey: ["trip-overview", tripId] }),
+      qc.invalidateQueries({ queryKey: ["wrapped", tripId] }),
+    ]);
+  }
+
+  const undo = useMutation({
+    mutationFn: async (settlement: Settlement) => {
+      if (!user || (settlement.from_user !== user.id && settlement.to_user !== user.id)) {
+        throw new Error("Only the payer or receiver can undo this settlement");
+      }
+      const { data: removed, error } = await supabase.from("settlements")
+        .delete().eq("id", settlement.id).eq("trip_id", tripId).select("id");
+      if (error) throw error;
+      if (!removed?.length) throw new Error("This settlement is no longer available or you cannot undo it. Refresh and try again.");
+    },
+    onSuccess: async () => {
+      setUndoing(null);
+      toast.success("Settlement undone. Balances restored.");
+      await refreshSettlements();
+    },
+    onError: () => toast.error("Could not undo settlement. Refresh and try again."),
+  });
 
   const { data } = useQuery({
     queryKey: ["balances", tripId],
@@ -30,9 +67,10 @@ function BalancesPage() {
         supabase.from("expenses").select("id, payer_id, amount").eq("trip_id", tripId),
         supabase.from("expense_splits").select("expense_id, user_id, amount").in("expense_id",
           (await supabase.from("expenses").select("id").eq("trip_id", tripId)).data?.map((x) => x.id) ?? ["00000000-0000-0000-0000-000000000000"]),
-        supabase.from("settlements").select("*").eq("trip_id", tripId),
+        supabase.from("settlements").select("*").eq("trip_id", tripId).order("settled_at", { ascending: false }),
         supabase.from("trips").select("base_currency").eq("id", tripId).maybeSingle(),
       ]);
+      if (sets.error) throw sets.error;
       return {
         members: members.data ?? [],
         expenses: exps.data ?? [],
@@ -61,7 +99,7 @@ function BalancesPage() {
     });
     if (error) return toast.error(error.message);
     toast.success("Settlement recorded");
-    qc.invalidateQueries({ queryKey: ["balances", tripId] });
+    await refreshSettlements();
   }
 
   return (
@@ -90,7 +128,7 @@ function BalancesPage() {
       <section>
         <div className="flex items-center justify-between">
           <h2 className="font-display text-lg font-semibold">Simplified settle-up</h2>
-          <RecordPaymentDialog tripId={tripId} members={members} currency={data?.currency ?? "INR"} onSaved={() => qc.invalidateQueries({ queryKey: ["balances", tripId] })} />
+          <RecordPaymentDialog tripId={tripId} members={members} currency={data?.currency ?? "INR"} onSaved={() => { void refreshSettlements(); }} />
         </div>
         <div className="mt-3 space-y-2">
           {transfers.length === 0
@@ -110,6 +148,41 @@ function BalancesPage() {
             ))}
         </div>
       </section>
+
+      <section className="md:col-span-2">
+        <h2 className="font-display text-lg font-semibold">Recorded settlements</h2>
+        <p className="mt-1 text-xs text-muted-foreground">The payer or receiver can undo a settlement. Its reversal stays in the history.</p>
+        <ul className="mt-3 space-y-2">
+          {(data?.settlements ?? []).map((settlement) => (
+            <li key={settlement.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-card p-3 text-sm">
+              <div className="min-w-0">
+                <div>{profileById.get(settlement.from_user)?.display_name ?? "Former member"} → {profileById.get(settlement.to_user)?.display_name ?? "Former member"}</div>
+                <div className="font-semibold">{formatMoney(Number(settlement.amount), settlement.currency)}</div>
+                <div className="text-xs text-muted-foreground">{new Date(settlement.settled_at).toLocaleString()}</div>
+              </div>
+              {(settlement.from_user === user?.id || settlement.to_user === user?.id) && (
+                <Button variant="outline" size="sm" disabled={undo.isPending} onClick={() => setUndoing(settlement)}><Undo2 className="mr-1 size-3" />Undo</Button>
+              )}
+            </li>
+          ))}
+        </ul>
+        {data && data.settlements.length === 0 && <p className="mt-3 text-sm text-muted-foreground">No recorded settlements.</p>}
+      </section>
+
+      <AlertDialog open={undoing !== null} onOpenChange={(open) => { if (!open && !undo.isPending) setUndoing(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Undo settlement?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Undo {formatMoney(Number(undoing?.amount ?? 0), undoing?.currency ?? data?.currency)} from {profileById.get(undoing?.from_user ?? "")?.display_name ?? "Former member"} to {profileById.get(undoing?.to_user ?? "")?.display_name ?? "Former member"}? This restores the outstanding balance and keeps a reversal in the settlement history. It does not reverse an actual bank transfer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={undo.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogAction disabled={undo.isPending} onClick={(event) => { event.preventDefault(); if (undoing) undo.mutate(undoing); }}>{undo.isPending ? "Undoing…" : "Undo settlement"}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <section className="md:col-span-2">
         <SettlementAuditLog tripId={tripId} profileById={profileById} currency={data?.currency ?? "INR"} />
@@ -146,7 +219,7 @@ function SettlementAuditLog({ tripId, profileById, currency }: { tripId: string;
                   row.action === "created" ? "text-success font-semibold" :
                   row.action === "deleted" ? "text-destructive font-semibold" :
                   "text-muted-foreground font-semibold"
-                }>{row.action}</span>
+                }>{row.action === "deleted" ? "undone" : row.action}</span>
                 {" · "}
                 <span>{nameOf(row.from_user)} → {nameOf(row.to_user)}</span>
                 {row.amount != null && <span className="ml-2 font-semibold">{formatMoney(Number(row.amount), row.currency ?? currency)}</span>}
